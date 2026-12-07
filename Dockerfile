@@ -19,8 +19,8 @@
 # orchestrator per run; every commit here, the agent's and the safety net's, is attributed to the App. Nothing is hardcoded below:
 # without them git refuses to commit, which is the right failure.
 
-# Node 24 to match the target repos' CI (plan-my-today pins node-version: 24); the judge flagged the mismatch on the first run.
-FROM node:24-bookworm-slim@sha256:c86ecead9e55a5210ac1727de38a4ca840bf03dcaf34dc9749addbf383b1920c
+# Node 26 to match the target repos' CI (plan-my-today and the workshop platform pin node-version: 26); the judge flagged a mismatch on the first run.
+FROM node:26-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c
 
 # No gh: the push token can only push (contents:write); the host opens the pull request with a separate token.
 # Codex is the judge; pinned, bump deliberately.
