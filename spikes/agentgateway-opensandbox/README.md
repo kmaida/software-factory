@@ -10,7 +10,7 @@ That is mock mode: a stand-in for `api.anthropic.com` and a made-up token, so it
 
 ## What the script checks
 
-Mock mode, last run 2026-11-17 on a Mac with OrbStack (Docker 29.8.2, arm64). The pins are in `spike.sh`: opensandbox-server 1.2.1, egress sidecar and execd `release-1.2.1`, agentgateway v1.7.0. The image carries Claude Code 2.1.316.
+Mock mode, last run 2026-12-18 on a Mac with OrbStack (Docker 29.8.2, arm64). The pins are in `spike.sh`: opensandbox-server 1.2.1, egress sidecar and execd `release-1.2.1`, agentgateway v1.7.0. The image carries Claude Code 2.1.316.
 
 ```
 PASS  runs as the image's unprivileged user
@@ -27,7 +27,7 @@ PASS  claude -p finished its turn through the gateway  [2 turns: SPIKE_OK]
 PASS  safety-net step completed and HEAD is the task branch  [(0, 'refs/heads/factory/spike-task')]
 PASS  the worker's commit is on the task branch in the host's clone  [1 commit(s) by spike-worker[bot], 'spike: the worker commits', spike.txt: 'made by the worker']
 PASS  the sandbox's Anthropic variables hold the run key and nothing else
-INFO  sandbox {'read_only': False, 'cap_drop': ['ALL', 'NET_ADMIN'], 'cap_add': None, 'security_opt': ['no-new-privileges=true'], 'memory': 4294967296, 'nano_cpus': 2000000000, 'pids_limit': 512, 'published_on': []}
+INFO  sandbox {'read_only': False, 'cap_drop': ['NET_ADMIN', 'ALL'], 'cap_add': None, 'security_opt': ['no-new-privileges=true'], 'memory': 4294967296, 'nano_cpus': 2000000000, 'pids_limit': 512, 'published_on': []}
 INFO  egress sidecar {'read_only': False, 'cap_drop': None, 'cap_add': ['NET_ADMIN'], 'security_opt': None, 'memory': 0, 'nano_cpus': 0, 'pids_limit': None, 'published_on': ['127.0.0.1']}
 PASS  the model was called twice: a tool call, then text after its result
 PASS  upstream saw the gateway's token and nothing from the sandbox (2 model calls)
